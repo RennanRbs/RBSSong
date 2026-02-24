@@ -1,0 +1,18 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="search-form">
+  <div class="form-row">
+    <input
+      type="text"
+      formControlName="term"
+      class="search-input"
+      placeholder="Buscar música, álbum ou artista..."
+      autocomplete="off"
+    />
+    <select formControlName="entity" class="entity-select">
+      <option *ngFor="let e of entities" [value]="e.value">{{ e.label }}</option>
+    </select>
+    <select formControlName="sort" class="sort-select">
+      <option *ngFor="let s of sorts" [value]="s.value">{{ s.label }}</option>
+    </select>
+    <button type="submit" class="btn-search">Buscar</button>
+  </div>
+</form>

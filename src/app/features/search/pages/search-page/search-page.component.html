@@ -1,0 +1,14 @@
+<div class="search-page">
+  <h1 class="page-title">Buscar</h1>
+  <app-search-form (search)="onSearch($event)"></app-search-form>
+  <app-search-results-grid
+    [results]="results"
+    [loading]="loading"
+    [error]="error"
+    [favoriteTrackIds]="favoriteTrackIds"
+    [playingTrackId]="playingTrackId"
+    (play)="onPlay($event)"
+    (favorite)="onFavorite($event)"
+    (openAlbum)="onOpenAlbum($event)"
+  ></app-search-results-grid>
+</div>

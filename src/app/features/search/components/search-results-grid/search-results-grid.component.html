@@ -1,0 +1,22 @@
+<div class="grid-wrap">
+  <ng-container *ngIf="loading">
+    <app-skeleton-card *ngFor="let _ of [1,2,3,4,5,6]"></app-skeleton-card>
+  </ng-container>
+  <ng-container *ngIf="!loading && error">
+    <app-error-message [message]="error"></app-error-message>
+  </ng-container>
+  <ng-container *ngIf="!loading && !error && results.length === 0">
+    <div class="empty">Digite ao menos 2 caracteres para buscar.</div>
+  </ng-container>
+  <ng-container *ngIf="!loading && !error && results.length > 0">
+    <app-result-card
+      *ngFor="let item of results"
+      [item]="item"
+      [isFavorite]="getTrackId(item) !== null && favoriteTrackIds.has(getTrackId(item)!)"
+      [isPlaying]="getTrackId(item) !== null && getTrackId(item) === playingTrackId"
+      (play)="play.emit($event)"
+      (favorite)="favorite.emit($event)"
+      (openAlbum)="openAlbum.emit($event)"
+    ></app-result-card>
+  </ng-container>
+</div>
