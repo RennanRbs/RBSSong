@@ -1,0 +1,17 @@
+<div class="favorites-page">
+  <h1 class="page-title">Favoritos</h1>
+  <div *ngIf="favorites$ | async as list">
+    <p *ngIf="list.length === 0" class="empty">Nenhuma música favoritada ainda. Busque e clique no coração para adicionar.</p>
+    <div class="grid-wrap" *ngIf="list.length > 0">
+      <app-result-card
+        *ngFor="let item of list"
+        [item]="item"
+        [isFavorite]="true"
+        [isPlaying]="item.trackId === playingTrackId"
+        (play)="onPlay($event)"
+        (favorite)="onFavorite($event)"
+        (openAlbum)="onOpenAlbum($event)"
+      ></app-result-card>
+    </div>
+  </div>
+</div>

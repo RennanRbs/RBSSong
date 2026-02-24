@@ -1,0 +1,15 @@
+.page-title {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.empty {
+  color: var(--p-text-color-secondary);
+  padding: 2rem;
+}
+
+.grid-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.25rem;
+}

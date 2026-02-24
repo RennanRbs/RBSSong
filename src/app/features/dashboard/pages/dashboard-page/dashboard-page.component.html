@@ -1,0 +1,31 @@
+<div class="dashboard-page">
+  <h1 class="page-title">Dashboard</h1>
+  <div class="sections">
+    <section class="card-section">
+      <h2>Top artistas buscados</h2>
+      <div *ngIf="topArtists.length; else noArtists" class="list">
+        <div class="list-item" *ngFor="let a of topArtists">
+          <span class="name">{{ a.name }}</span>
+          <span class="count">{{ a.count }} buscas</span>
+        </div>
+      </div>
+      <ng-template #noArtists>
+        <p class="empty">Faça buscas para ver seus artistas mais buscados.</p>
+      </ng-template>
+    </section>
+    <section class="card-section">
+      <h2>Histórico de buscas</h2>
+      <div *ngIf="(history$ | async) as history">
+        <div *ngIf="history.length; else noHistory" class="list">
+          <div class="list-item" *ngFor="let entry of history.slice(0, 20)">
+            <span class="term">{{ entry.term }}</span>
+            <span class="entity">{{ entry.entity }}</span>
+          </div>
+        </div>
+        <ng-template #noHistory>
+          <p class="empty">Nenhuma busca ainda.</p>
+        </ng-template>
+      </div>
+    </section>
+  </div>
+</div>
