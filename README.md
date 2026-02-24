@@ -1,27 +1,53 @@
-# MeuProjetoFront
+# RBSSong
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.2.11.
+Music Explorer using the iTunes Search API. Search for songs, albums, and artists; play 30-second previews; save favorites; and view a simple dashboard of your search history.
 
-## Development server
+## Stack
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Angular 15
+- PrimeNG
+- RxJS
+- iTunes Search API
 
-## Code scaffolding
+## Run
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+```bash
+npm install
+ng serve
+```
+
+Open http://localhost:4200/
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```bash
+ng build
+```
 
-## Running unit tests
+Production build output: `dist/rbssong/`
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Tests
 
-## Running end-to-end tests
+```bash
+ng test
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Architecture decisions
 
-## Further help
+- **Core / Shared / Features**: The app is split into `core` (singleton services, HTTP interceptor, models), `shared` (reusable components and pipes), and `features` (search, album, favorites, dashboard). This keeps responsibilities clear and allows lazy loading of feature modules.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+- **Singleton services**: `AudioPlayerService`, `FavoritesService`, and `ThemeService` are provided in root and hold a single global state. Only one track plays at a time; favorites and theme are shared across the app.
+
+- **Reactive Forms + RxJS**: The search form uses `FormBuilder` and `valueChanges` with `debounceTime(300)` and `distinctUntilChanged` to trigger API calls without flooding the server and to keep the flow reactive.
+
+- **Route resolver**: The album detail route uses a resolver that fetches album and tracks via `ItunesApiService.lookupAlbum()` before the page loads, so the user sees content immediately instead of a loading state.
+
+- **localStorage**: Favorites and theme preference are stored in localStorage with keys `rbssong-favorites` and `rbssong-theme`. This avoids a backend and keeps the demo self-contained.
+
+- **PrimeNG**: Used for icons (PrimeIcons) and base styles. Components use CSS variables so dark mode works with a single body class (`theme-dark`).
+
+- **Lazy loading**: Search, Album, Favorites, and Dashboard are loaded via `loadChildren` so the initial bundle stays smaller and routes load on demand.
+
+- **HTTP interceptor**: A single interceptor logs HTTP errors and rethrows so callers can handle them; it keeps error handling consistent.
+
+- **Environment config**: `environment.ts` / `environment.prod.ts` hold `itunesApiBaseUrl`; production build uses `fileReplacements` in `angular.json` so the same code works in dev and prod.
