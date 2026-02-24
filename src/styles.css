@@ -1,1 +1,20 @@
 /* You can add global styles to this file, and also import other style files */
+@import "primeicons/primeicons.css";
+@import "primeng/resources/primeng.min.css";
+@import "primeng/resources/themes/lara-light-blue/theme.css";
+
+body.theme-dark {
+  --p-surface-0: #1e293b;
+  --p-surface-50: #334155;
+  --p-surface-100: #475569;
+  --p-surface-ground: #0f172a;
+  --p-surface-section: #1e293b;
+  --p-surface-card: #1e293b;
+  --p-surface-overlay: #1e293b;
+  --p-surface-border: #334155;
+  --p-surface-hover: #334155;
+  --p-text-color: #f1f5f9;
+  --p-text-color-secondary: #94a3b8;
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
