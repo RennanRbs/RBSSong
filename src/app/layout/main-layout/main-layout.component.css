@@ -1,5 +1,5 @@
 .main-content {
-  min-height: calc(100vh - 56px);
+  min-height: calc(100vh - 60px);
   padding: 1.5rem;
-  padding-bottom: 5rem;
+  padding-bottom: 5.5rem;
 }

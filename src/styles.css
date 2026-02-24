@@ -1,20 +1,68 @@
-/* You can add global styles to this file, and also import other style files */
+/* RBSSong – MTV 90s/2000s visual identity */
 @import "primeicons/primeicons.css";
 @import "primeng/resources/primeng.min.css";
 @import "primeng/resources/themes/lara-light-blue/theme.css";
 
+:root {
+  /* MTV palette: vibrant, young, vintage */
+  --mtv-bg: #0c0c0e;
+  --mtv-bg-card: #16161a;
+  --mtv-border: #2a2a30;
+  --mtv-pink: #ff2d95;
+  --mtv-lime: #00ff88;
+  --mtv-cyan: #00d4ff;
+  --mtv-orange: #ff6b35;
+  --mtv-yellow: #ffeb3b;
+  --mtv-text: #f0f0f2;
+  --mtv-text-muted: #9a9aa8;
+  --mtv-font-display: "Bebas Neue", sans-serif;
+  --mtv-font-body: "Outfit", system-ui, sans-serif;
+}
+
+/* Override PrimeNG for MTV look */
+body {
+  --p-primary-color: var(--mtv-pink);
+  --p-primary-contrast-color: #fff;
+  --p-surface-0: var(--mtv-bg-card);
+  --p-surface-50: #1e1e24;
+  --p-surface-100: #2a2a32;
+  --p-surface-200: var(--mtv-border);
+  --p-surface-ground: var(--mtv-bg);
+  --p-surface-card: var(--mtv-bg-card);
+  --p-surface-border: var(--mtv-border);
+  --p-surface-hover: #25252c;
+  --p-text-color: var(--mtv-text);
+  --p-text-color-secondary: var(--mtv-text-muted);
+  font-family: var(--mtv-font-body);
+  background-color: var(--mtv-bg);
+  color: var(--mtv-text);
+  min-height: 100vh;
+}
+
+/* Subtle noise / scanline vibe (optional) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+h1, h2, h3, .page-title, .logo {
+  font-family: var(--mtv-font-display);
+  letter-spacing: 0.02em;
+}
+
 body.theme-dark {
-  --p-surface-0: #1e293b;
-  --p-surface-50: #334155;
-  --p-surface-100: #475569;
-  --p-surface-ground: #0f172a;
-  --p-surface-section: #1e293b;
-  --p-surface-card: #1e293b;
-  --p-surface-overlay: #1e293b;
-  --p-surface-border: #334155;
-  --p-surface-hover: #334155;
-  --p-text-color: #f1f5f9;
-  --p-text-color-secondary: #94a3b8;
-  background-color: #0f172a;
-  color: #f1f5f9;
+  --p-surface-0: #1a1a1e;
+  --p-surface-50: #222228;
+  --p-surface-100: #2a2a32;
+  --p-surface-ground: #0a0a0c;
+  --p-surface-card: #16161a;
+  --p-surface-border: #333340;
+  --p-text-color: var(--mtv-text);
+  --p-text-color-secondary: var(--mtv-text-muted);
+  background-color: #0a0a0c;
+  color: var(--mtv-text);
 }

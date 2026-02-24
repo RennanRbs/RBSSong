@@ -1,14 +1,15 @@
 .result-card {
-  border-radius: 8px;
+  border-radius: 6px;
   overflow: hidden;
-  background: var(--p-surface-card);
-  border: 1px solid var(--p-surface-border);
-  transition: transform 0.2s, box-shadow 0.2s;
+  background: var(--mtv-bg-card);
+  border: 2px solid var(--mtv-border);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 
 .result-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
+  border-color: var(--mtv-pink);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 45, 149, 0.15);
 }
 
 .result-card.album {
@@ -18,7 +19,7 @@
 .cover-wrap {
   position: relative;
   aspect-ratio: 1;
-  background: var(--p-surface-100);
+  background: var(--mtv-bg-card);
 }
 
 .cover {
@@ -34,7 +35,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: rgba(0, 0, 0, 0.4);
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.85) 100%);
   opacity: 0;
   transition: opacity 0.2s;
 }
@@ -47,28 +48,34 @@
 .btn-fav {
   width: 44px;
   height: 44px;
-  border: none;
+  border: 2px solid rgba(255, 255, 255, 0.9);
   border-radius: 50%;
-  background: var(--p-primary-color);
+  background: var(--mtv-pink);
   color: #fff;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 0 14px rgba(255, 45, 149, 0.5);
+  transition: transform 0.15s, box-shadow 0.15s;
 }
 
 .btn-play:hover,
 .btn-fav:hover {
-  opacity: 0.9;
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(255, 45, 149, 0.7);
 }
 
 .btn-fav {
-  background: rgba(255, 255, 255, 0.9);
-  color: #333;
+  background: rgba(255, 255, 255, 0.95);
+  color: #1a1a1a;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
 }
 
 .btn-fav.filled {
-  color: #ef4444;
+  background: var(--mtv-pink);
+  color: #fff;
+  box-shadow: 0 0 14px rgba(255, 45, 149, 0.5);
 }
 
 .info {
@@ -79,14 +86,20 @@
 }
 
 .title {
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  color: var(--mtv-text);
 }
 
-.subtitle,
-.genre {
+.subtitle {
   font-size: 0.875rem;
-  color: var(--p-text-color-secondary);
+  color: var(--mtv-text-muted);
+}
+
+.genre {
+  font-size: 0.75rem;
+  color: var(--mtv-cyan);
+  font-weight: 600;
 }

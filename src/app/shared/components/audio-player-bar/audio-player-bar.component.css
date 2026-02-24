@@ -3,9 +3,10 @@
   bottom: 0;
   left: 0;
   right: 0;
-  height: 72px;
-  background: var(--p-surface-card);
-  border-top: 1px solid var(--p-surface-border);
+  height: 76px;
+  background: linear-gradient(0deg, #121216 0%, #1a1a1f 100%);
+  border-top: 3px solid var(--mtv-cyan);
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 212, 255, 0.1);
   display: flex;
   align-items: center;
   padding: 0 1rem;
@@ -20,10 +21,11 @@
 }
 
 .thumb {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   border-radius: 4px;
   object-fit: cover;
+  border: 2px solid var(--mtv-border);
 }
 
 .meta {
@@ -33,15 +35,16 @@
 }
 
 .track-name {
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  color: var(--mtv-text);
 }
 
 .artist-name {
   font-size: 0.875rem;
-  color: var(--p-text-color-secondary);
+  color: var(--mtv-text-muted);
 }
 
 .player-controls {
@@ -52,21 +55,24 @@
   max-width: 600px;
 }
 
-.btn-play {
-  width: 40px;
-  height: 40px;
-  border: none;
+.player-controls .btn-play {
+  width: 44px;
+  height: 44px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
   border-radius: 50%;
-  background: var(--p-primary-color);
+  background: var(--mtv-pink);
   color: #fff;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 0 14px rgba(255, 45, 149, 0.5);
+  transition: transform 0.15s, box-shadow 0.15s;
 }
 
-.btn-play:hover {
-  opacity: 0.9;
+.player-controls .btn-play:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 20px rgba(255, 45, 149, 0.6);
 }
 
 .progress-section {
@@ -78,8 +84,9 @@
 
 .progress-section .time {
   font-size: 0.75rem;
-  color: var(--p-text-color-secondary);
+  color: var(--mtv-text-muted);
   min-width: 2.5rem;
+  font-weight: 600;
 }
 
 .progress-section app-audio-progress-bar {

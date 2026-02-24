@@ -1,38 +1,42 @@
 .tracklist-title {
-  font-size: 1.25rem;
+  font-family: var(--mtv-font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
   margin: 0 0 1rem;
+  color: var(--mtv-cyan);
 }
 
 .track-row {
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--p-surface-200);
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--mtv-border);
 }
 
 .track-row:hover {
-  background: var(--p-surface-50);
+  background: rgba(255, 45, 149, 0.06);
 }
 
 .index {
   width: 2rem;
   text-align: right;
-  color: var(--p-text-color-secondary);
+  color: var(--mtv-text-muted);
   font-size: 0.9rem;
 }
 
 .btn-play {
   width: 36px;
   height: 36px;
-  border: none;
+  border: 2px solid rgba(255, 255, 255, 0.8);
   border-radius: 50%;
-  background: var(--p-primary-color);
+  background: var(--mtv-pink);
   color: #fff;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 0 10px rgba(255, 45, 149, 0.4);
 }
 
 .btn-play:disabled {
@@ -46,21 +50,22 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  color: var(--mtv-text);
 }
 
 .duration {
   font-size: 0.875rem;
-  color: var(--p-text-color-secondary);
+  color: var(--mtv-text-muted);
 }
 
 .btn-fav {
   background: none;
   border: none;
-  color: var(--p-text-color-secondary);
+  color: var(--mtv-text-muted);
   cursor: pointer;
   padding: 0.25rem;
 }
 
 .btn-fav.filled {
-  color: #ef4444;
+  color: var(--mtv-pink);
 }

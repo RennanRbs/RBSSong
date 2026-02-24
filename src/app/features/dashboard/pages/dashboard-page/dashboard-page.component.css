@@ -1,6 +1,10 @@
 .page-title {
   margin-bottom: 1.5rem;
-  font-size: 1.5rem;
+  font-size: 2rem;
+  font-family: var(--mtv-font-display);
+  letter-spacing: 0.04em;
+  color: var(--mtv-lime);
+  text-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
 }
 
 .sections {
@@ -10,15 +14,23 @@
 }
 
 .card-section {
-  background: var(--p-surface-card);
-  border: 1px solid var(--p-surface-border);
-  border-radius: 8px;
+  background: var(--mtv-bg-card);
+  border: 2px solid var(--mtv-border);
+  border-radius: 4px;
   padding: 1.25rem;
 }
 
+.card-section:hover {
+  border-color: var(--mtv-cyan);
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.1);
+}
+
 .card-section h2 {
-  font-size: 1.1rem;
+  font-family: var(--mtv-font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.03em;
   margin: 0 0 1rem;
+  color: var(--mtv-cyan);
 }
 
 .list {
@@ -32,7 +44,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 0.5rem 0;
-  border-bottom: 1px solid var(--p-surface-200);
+  border-bottom: 1px solid var(--mtv-border);
 }
 
 .list-item:last-child {
@@ -41,16 +53,17 @@
 
 .name,
 .term {
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--mtv-text);
 }
 
 .count,
 .entity {
   font-size: 0.875rem;
-  color: var(--p-text-color-secondary);
+  color: var(--mtv-text-muted);
 }
 
 .empty {
-  color: var(--p-text-color-secondary);
+  color: var(--mtv-text-muted);
   margin: 0;
 }

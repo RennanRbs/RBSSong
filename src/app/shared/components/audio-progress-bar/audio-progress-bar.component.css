@@ -1,6 +1,6 @@
 .progress-wrap {
   height: 6px;
-  background: var(--p-surface-200, #e2e8f0);
+  background: var(--mtv-border);
   border-radius: 3px;
   cursor: pointer;
   overflow: hidden;
@@ -8,7 +8,8 @@
 
 .progress-bar {
   height: 100%;
-  background: var(--p-primary-color, #3b82f6);
+  background: linear-gradient(90deg, var(--mtv-pink), var(--mtv-cyan));
   border-radius: 3px;
   transition: width 0.1s linear;
+  box-shadow: 0 0 8px rgba(255, 45, 149, 0.4);
 }
