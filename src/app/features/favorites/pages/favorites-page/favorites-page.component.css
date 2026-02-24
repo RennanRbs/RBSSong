@@ -1,10 +1,14 @@
 .page-title {
   margin-bottom: 1rem;
-  font-size: 1.5rem;
+  font-size: 2rem;
+  font-family: var(--mtv-font-display);
+  letter-spacing: 0.04em;
+  color: var(--mtv-lime);
+  text-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
 }
 
 .empty {
-  color: var(--p-text-color-secondary);
+  color: var(--mtv-text-muted);
   padding: 2rem;
 }
 
