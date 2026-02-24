@@ -1,0 +1,3 @@
+<div class="progress-wrap" (click)="onSeek($event)" role="slider" [attr.aria-valuenow]="currentTime" [attr.aria-valuemin]="0" [attr.aria-valuemax]="duration" tabindex="0">
+  <div class="progress-bar" [style.width.%]="progressPercent"></div>
+</div>

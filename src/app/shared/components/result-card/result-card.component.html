@@ -1,0 +1,19 @@
+<div class="result-card" [class.album]="album" (click)="onCardClick()" [attr.role]="album ? 'button' : null" tabindex="0" (keydown.enter)="album && onCardClick()">
+  <div class="cover-wrap">
+    <img *ngIf="imageUrl" [src]="imageUrl" [alt]="title" class="cover" />
+    <div class="actions">
+      <button *ngIf="track?.previewUrl" type="button" class="btn-play" (click)="onPlay($event)" [class.playing]="isPlaying" [attr.aria-label]="isPlaying ? 'Pause' : 'Play'">
+        <i class="pi" [ngClass]="isPlaying ? 'pi-pause' : 'pi-play'"></i>
+      </button>
+      <button *ngIf="track" type="button" class="btn-fav" (click)="onFavorite($event)" [class.filled]="isFavorite" [attr.aria-label]="isFavorite ? 'Remove from favorites' : 'Add to favorites'">
+        <i class="pi pi-heart-fill" *ngIf="isFavorite"></i>
+        <i class="pi pi-heart" *ngIf="!isFavorite"></i>
+      </button>
+    </div>
+  </div>
+  <div class="info">
+    <span class="title">{{ title }}</span>
+    <span class="subtitle">{{ subtitle }}</span>
+    <span *ngIf="track && track.primaryGenreName" class="genre">{{ track.primaryGenreName }}</span>
+  </div>
+</div>

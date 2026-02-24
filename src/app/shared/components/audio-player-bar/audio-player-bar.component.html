@@ -1,0 +1,26 @@
+<div class="player-bar" *ngIf="(state$ | async) as state; else noPlayer">
+  <ng-container *ngIf="state.track">
+    <div class="player-info">
+      <img *ngIf="state.track.artworkUrl60" [src]="state.track.artworkUrl60" [alt]="state.track.trackName" class="thumb" />
+      <div class="meta">
+        <span class="track-name">{{ state.track.trackName }}</span>
+        <span class="artist-name">{{ state.track.artistName }}</span>
+      </div>
+    </div>
+    <div class="player-controls">
+      <button type="button" class="btn-play" (click)="togglePlay()" [attr.aria-label]="state.playing ? 'Pause' : 'Play'">
+        <i class="pi" [ngClass]="state.playing ? 'pi-pause' : 'pi-play'"></i>
+      </button>
+      <div class="progress-section">
+        <span class="time">{{ state.currentTime | durationFormat }}</span>
+        <app-audio-progress-bar
+          [currentTime]="state.currentTime"
+          [duration]="state.duration"
+          (seek)="onSeek($event)"
+        ></app-audio-progress-bar>
+        <span class="time">{{ state.duration | durationFormat }}</span>
+      </div>
+    </div>
+  </ng-container>
+</div>
+<ng-template #noPlayer></ng-template>
