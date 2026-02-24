@@ -1,0 +1,15 @@
+<div class="album-page" *ngIf="data$ | async as data">
+  <ng-container *ngIf="data; else notFound">
+    <app-album-header [album]="data.album"></app-album-header>
+    <app-album-tracklist
+      [tracks]="data.tracks"
+      [favoriteTrackIds]="favoriteTrackIds"
+      [playingTrackId]="playingTrackId"
+      (play)="onPlay($event)"
+      (favorite)="onFavorite($event)"
+    ></app-album-tracklist>
+  </ng-container>
+  <ng-template #notFound>
+    <app-error-message message="Álbum não encontrado."></app-error-message>
+  </ng-template>
+</div>

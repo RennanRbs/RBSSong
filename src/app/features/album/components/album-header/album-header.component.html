@@ -1,0 +1,12 @@
+<div class="album-header" *ngIf="album">
+  <img [src]="album.artworkUrl100 || album.artworkUrl60" [alt]="album.collectionName" class="cover" />
+  <div class="meta">
+    <h1 class="title">{{ album.collectionName }}</h1>
+    <p class="artist">{{ album.artistName }}</p>
+    <div class="details">
+      <span *ngIf="album.releaseDate" class="year">{{ album.releaseDate | date:'y' }}</span>
+      <span *ngIf="album.primaryGenreName" class="genre">{{ album.primaryGenreName }}</span>
+      <span *ngIf="album.trackCount" class="tracks">{{ album.trackCount }} faixas</span>
+    </div>
+  </div>
+</div>

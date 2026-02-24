@@ -1,0 +1,15 @@
+<div class="tracklist">
+  <h2 class="tracklist-title">Faixas</h2>
+  <div class="track-row" *ngFor="let track of tracks; let i = index">
+    <span class="index">{{ i + 1 }}</span>
+    <button type="button" class="btn-play" (click)="play.emit(track)" [class.playing]="track.trackId === playingTrackId" [disabled]="!track.previewUrl" [attr.aria-label]="track.trackId === playingTrackId ? 'Pause' : 'Play'">
+      <i class="pi" [ngClass]="track.trackId === playingTrackId ? 'pi-pause' : 'pi-play'"></i>
+    </button>
+    <span class="track-name">{{ track.trackName }}</span>
+    <span class="duration">{{ (track.trackTimeMillis || 0) / 1000 | durationFormat }}</span>
+    <button type="button" class="btn-fav" (click)="favorite.emit(track)" [class.filled]="favoriteTrackIds.has(track.trackId)" [attr.aria-label]="favoriteTrackIds.has(track.trackId) ? 'Remove from favorites' : 'Add to favorites'">
+      <i class="pi pi-heart-fill" *ngIf="favoriteTrackIds.has(track.trackId)"></i>
+      <i class="pi pi-heart" *ngIf="!favoriteTrackIds.has(track.trackId)"></i>
+    </button>
+  </div>
+</div>
